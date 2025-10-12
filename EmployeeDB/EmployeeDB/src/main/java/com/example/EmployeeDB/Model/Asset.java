@@ -21,5 +21,7 @@ public class Asset {
 
     private String model;
     private String Brand;
+
+    @Column(unique = true)
     private String Asset_Id;
 }

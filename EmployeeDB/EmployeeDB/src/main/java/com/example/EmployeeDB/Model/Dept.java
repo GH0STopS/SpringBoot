@@ -28,7 +28,7 @@ public class Dept {
     @Column(unique = true)
     private String dept_name;
 
-    @OneToMany(mappedBy = "dept", cascade = CascadeType.DETACH)
+    @OneToMany(mappedBy = "dept")
     @JsonIgnore
     private List<Employee> employeeList;
 

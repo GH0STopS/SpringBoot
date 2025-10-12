@@ -9,6 +9,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
@@ -30,7 +32,13 @@ public class Employee {
     @JoinColumn(name = "asset_id")
     private Asset asset;
 
-    @ManyToOne(cascade = CascadeType.PERSIST)
+    @ManyToOne
     @JoinColumn(name = "dept_id")
     private Dept dept;
+
+    @ManyToMany
+    @JoinTable(name = "emp_project",
+    joinColumns = @JoinColumn(name = "empId"),
+    inverseJoinColumns = @JoinColumn(name = "projectId"))
+    private List<Project> projects;
 }

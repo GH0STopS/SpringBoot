@@ -2,7 +2,9 @@ package com.example.EmployeeDB.ServiceImplementation;
 
 import com.example.EmployeeDB.DTOS.DTOSEmployeeReq;
 import com.example.EmployeeDB.DTOS.DTOSEmployeeRes;
+import com.example.EmployeeDB.Model.Dept;
 import com.example.EmployeeDB.Model.Employee;
+import com.example.EmployeeDB.Repo.DeptRepo;
 import com.example.EmployeeDB.Repo.EmployeeRepo;
 import com.example.EmployeeDB.Service.EmployeeService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,14 +17,23 @@ import java.util.stream.Collectors;
 public class EmployeeServiceImple implements EmployeeService {
     @Autowired
     private EmployeeRepo employeeRepo;
+    @Autowired
+    private DeptRepo deptRepo;
 
     @Override
     public DTOSEmployeeRes create(DTOSEmployeeReq dtosEmployeeReq) {
+        Dept dept = deptRepo.findByDeptName(dtosEmployeeReq.getDept().getDept_name())
+                .orElseGet(()->{
+                    Dept newDept = Dept.builder()
+                            .dept_name(dtosEmployeeReq.getDept().getDept_name()).build();
+                    return deptRepo.save(newDept);
+                });
+
         Employee employee = Employee.builder()
                 .age(dtosEmployeeReq.getAge())
                 .role(dtosEmployeeReq.getRole())
                 .asset(dtosEmployeeReq.getAsset())
-                .dept(dtosEmployeeReq.getDept())
+                .dept(dept)
                 .emp_name(dtosEmployeeReq.getName())
                 .build();
         Employee employeeSave = employeeRepo.save(employee);
