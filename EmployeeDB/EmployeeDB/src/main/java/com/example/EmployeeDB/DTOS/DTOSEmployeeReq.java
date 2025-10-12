@@ -2,6 +2,9 @@ package com.example.EmployeeDB.DTOS;
 
 import com.example.EmployeeDB.Model.Asset;
 import com.example.EmployeeDB.Model.Dept;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -16,8 +19,12 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class DTOSEmployeeReq {
+    @NotBlank(message = "Name should not be blank")
     private String name;
+    @Min(value = 18,message = "Minimum age should be 18")
+    @Max(value = 60, message = "Maximum age should be 60")
     private Integer age;
+    @NotBlank(message = "Role should not be blank")
     private String role;
     private Asset asset;
     private Dept dept;
