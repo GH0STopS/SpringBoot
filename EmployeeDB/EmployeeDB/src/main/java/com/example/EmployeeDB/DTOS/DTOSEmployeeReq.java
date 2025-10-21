@@ -24,8 +24,10 @@ public class DTOSEmployeeReq {
     @Min(value = 18,message = "Minimum age should be 18")
     @Max(value = 60, message = "Maximum age should be 60")
     private Integer age;
-    @NotBlank(message = "Role should not be blank")
-    private String role;
+    @NotBlank(message = "Username should not be blank")
+    private String userName;
+    @NotBlank(message = "Provide Password")
+    private String password;
     private Asset asset;
     private Dept dept;
 }

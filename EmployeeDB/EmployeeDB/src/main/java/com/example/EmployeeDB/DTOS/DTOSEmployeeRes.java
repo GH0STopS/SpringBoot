@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class DTOSEmployeeRes {
     private Long id;
+    private String userName;
     private String name;
     private Integer age;
     private String role;
